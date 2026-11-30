@@ -1,0 +1,236 @@
+--- /Users/davnozdu/Downloads/xrealfirm/cfgwork/orig.json	2026-11-30 13:10:50
++++ /Users/davnozdu/Downloads/xrealfirm/cfgwork/min.json	2026-11-30 13:10:59
+@@ -102,7 +102,7 @@
+         800
+       ]
+     ],
+-    "handover_duration": 3000,
++    "handover_duration": 500,
+     "hyst_frames_high": 8,
+     "hyst_frames_high_outside": 8,
+     "hyst_frames_low": 30,
+@@ -237,14 +237,14 @@
+       "auto_brightness_ec_enable": false,
+       "auto_brightness_fading_smooth": {
+         "enable_debug_log": false,
+-        "fading_interval_down": 1500,
+-        "fading_interval_up": 1800,
++        "fading_interval_down": 400,
++        "fading_interval_up": 400,
+         "fading_step_down_max": 18,
+         "fading_step_up_max": 6,
+-        "fading_time_down": 1000,
++        "fading_time_down": 300,
+         "fading_time_down_max": 7500,
+         "fading_time_interval": 10,
+-        "fading_time_up": 2500,
++        "fading_time_up": 400,
+         "fading_time_up_max": 10000,
+         "max_brightness_level": -1,
+         "min_brightness_level": -1
+@@ -384,7 +384,7 @@
+     "dp": {
+       "depth_shifted_mode": 2,
+       "dp_filter_mode_level": 2,
+-      "error_delay": 20.0,
++      "error_delay": 5.0,
+       "frame_rate_boost_edid": "1920_1080_240",
+       "mono": "1920_1080_90_DEFAULT",
+       "over_clocking_edid": "1920_1080_144",
+@@ -468,9 +468,9 @@
+       }
+     },
+     "fade": {
+-      "close_last_time": 0.5,
++      "close_last_time": 0.1,
+       "close_step_count": 25,
+-      "open_last_time": 0.2,
++      "open_last_time": 0.05,
+       "open_step_count": 10
+     },
+     "interlanced_oled_resolutions": [
+@@ -587,7 +587,7 @@
+     ],
+     "auto_ec_center_roi_ratio": 0.6,
+     "default_canvas_depth_meters": 4.0,
+-    "depth_transition_duration_ms": 500,
++    "depth_transition_duration_ms": 150,
+     "dp_src_roi": {
+       "1080x1920_1920x1080": {
+         "bottom": 0.78125,
+@@ -665,7 +665,7 @@
+       10.0,
+       20.0
+     ],
+-    "fov_factor_transition_duration_ms": 500,
++    "fov_factor_transition_duration_ms": 150,
+     "marketing_diagonal_fov_degree": 50.0,
+     "normal": {
+       "canvas_depth_step_meters": 1.0,
+@@ -701,7 +701,7 @@
+       195.9183673,
+       235.1020408
+     ],
+-    "pupil_level_transition_duration_ms": 300,
++    "pupil_level_transition_duration_ms": 100,
+     "reading": {
+       "canvas_depth_step_meters": 0.0,
+       "canvas_diagonal_fov_factor_array": [
+@@ -730,7 +730,7 @@
+       "max_canvas_depth_meters": 10.0,
+       "min_canvas_depth_meters": 1.0
+     },
+-    "recenter_transition_duration_ms": 500,
++    "recenter_transition_duration_ms": 150,
+     "target_src_size_factor_ratio": {
+       "1920x2160_1920x1080": 0.85,
+       "1920x2160_1920x1200": 0.85
+@@ -748,7 +748,7 @@
+       "extended_canvas_diagonal_fov_factor_step": 0.01,
+       "margin_pixels": 40
+     },
+-    "toggle_transition_duration_ms": 1000,
++    "toggle_transition_duration_ms": 150,
+     "ultra_wide": {
+       "canvas_depth_step_meters": 1.0,
+       "canvas_diagonal_fov_factor_array": [
+@@ -859,7 +859,7 @@
+       "enable_state_change_log": true,
+       "enable_statistics_log": false
+     },
+-    "hand_control_suspend_timeout": 5,
++    "hand_control_suspend_timeout": 2,
+     "hand_data_acquire_mode": "notify",
+     "hand_data_acquire_thread_priority": 10,
+     "hand_in_eye_view_angle_threshold": 5,
+@@ -895,10 +895,10 @@
+     "inverse_pinch": {
+       "hand_loss_duration_sec": 1.0,
+       "head_forward_dot_head_palm_threshold": 0.866,
+-      "home_long_press_duration_sec": 1.8,
++      "home_long_press_duration_sec": 0.8,
+       "horizontal_drag_distance": 0.015,
+-      "menu_show_delay_sec": 0.05,
+-      "navigation_tip_show_delay_ms": 400,
++      "menu_show_delay_sec": 0.02,
++      "navigation_tip_show_delay_ms": 100,
+       "palm_up_dot_head_palm_threshold": 0.7071,
+       "vertical_drag_distance": 0.015
+     },
+@@ -934,13 +934,13 @@
+       "index_finger_straight": 0.335,
+       "middle_finger_straight": -0.065,
+       "palm_facing_head": 0.535,
+-      "palm_static_time": 0.1,
++      "palm_static_time": 0.05,
+       "scroll_drag_mode": 1,
+       "simulate_page_flip_count": 40,
+       "thumb_inner_palm_distance_ratio": 10,
+       "thumb_max_palm_distance_ratio": 10,
+       "thumb_near_index_distance_ratio": 10,
+-      "time_out": 3.6,
++      "time_out": 1.5,
+       "wheel_delta": 1,
+       "wheel_event_count": 4,
+       "wheel_event_spacting_ticks": 1,
+@@ -948,7 +948,7 @@
+     },
+     "palm_static_velocity_threshold": 0.12,
+     "pinch_config": {
+-      "gesture_pinch_activation_time_ms": 300,
++      "gesture_pinch_activation_time_ms": 80,
+       "pinch_activate_distance_threshold": 0.022,
+       "pinch_activate_large_distance_threshold": 0.028,
+       "pinch_activate_velocity_threshold": 0.02,
+@@ -974,12 +974,12 @@
+     "send_mouse_move_event_on_start": true,
+     "show_gesture_control_item": false,
+     "system_state_config": {
+-      "active_hand_static_duration_sec": 5.0,
+-      "no_hand_duration_sec": 3.0,
+-      "quit_active_state_delay_sec": 1.5
++      "active_hand_static_duration_sec": 1.5,
++      "no_hand_duration_sec": 1.5,
++      "quit_active_state_delay_sec": 0.5
+     },
+     "thumb_up": {
+-      "action_trigger_delay_ms": 100,
++      "action_trigger_delay_ms": 30,
+       "enable": false
+     }
+   },
+@@ -987,8 +987,8 @@
+     "debug": {
+       "disable_all_features": false
+     },
+-    "double_click_time": 0.3,
+-    "ec_press_continue_interval": 0.5,
++    "double_click_time": 0.2,
++    "ec_press_continue_interval": 0.1,
+     "hot_key_list": [
+       "none",
+       "display_mode",
+@@ -1027,8 +1027,8 @@
+         "event": "double_click"
+       }
+     ],
+-    "press_repeat_interval": 0.5,
+-    "press_time": 1
++    "press_repeat_interval": 0.1,
++    "press_time": 0.5
+   },
+   "media": {
+     "default_video_fps_level": 0,
+@@ -1050,7 +1050,7 @@
+       60
+     ],
+     "video_height": 1200,
+-    "video_in_start_time_interval": 0.1,
++    "video_in_start_time_interval": 0.02,
+     "video_min_free_storage": 377487360,
+     "video_tmp_file_path": "/media_data/DCIM/.video.mp4",
+     "video_width": 1600
+@@ -1136,8 +1136,8 @@
+         "volume_level": 8
+       }
+     },
+-    "boot_wait_time1": 0.25,
+-    "boot_wait_time2": 7,
++    "boot_wait_time1": 0.05,
++    "boot_wait_time2": 1,
+     "debug_new_feature": 0,
+     "disable_dp_for_debug": 0,
+     "display_buffer_block_number": 10,
+@@ -1152,9 +1152,9 @@
+     "enable_user_guider": 1,
+     "export_media_page_osd_time": 20.0,
+     "export_media_turn_page_time_interval": 6.0,
+-    "follow_check_rotation_time_interval": 30,
++    "follow_check_rotation_time_interval": 5,
+     "follow_rotation_degree_threshold": 5.0,
+-    "hover_check_rotation_time_interval": 30,
++    "hover_check_rotation_time_interval": 5,
+     "hover_rotation_degree_threshold": 10.0,
+     "keep_plus_minus_panel_tips_show": false,
+     "key_direction_type": 0,
+@@ -1250,7 +1250,7 @@
+       "will_reboot_osd_time": 2.0,
+       "wrong_disk_format_osd_time": -1
+     },
+-    "text_ui_move_speed": 80,
++    "text_ui_move_speed": 160,
+     "ui_show_flag": {
+       "2d_to_3d_mode_item": false,
+       "audio_effect_item": false
+@@ -1311,9 +1311,9 @@
+       "3dof",
+       "6dof"
+     ],
+-    "recenter_duration_ms": 800,
++    "recenter_duration_ms": 250,
+     "ultra_wide_head_area_observe_interval": 0.5,
+-    "ultra_wide_head_area_recheck_delay": 5
++    "ultra_wide_head_area_recheck_delay": 2
+   },
+   "usage_stats": {
+     "update_sec": 3600

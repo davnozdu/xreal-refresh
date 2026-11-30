@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.davnozdu.xreal-refresh</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/bin/bash</string>
+        <string>/Users/davnozdu/bin/xreal-refresh.sh</string>
+        <string>--daemon</string>
+    </array>
+
+    <!-- долгоживущий цикл внутри скрипта: раз в 15 с проверяет частоту.
+         StartInterval у launchd coalesce'ится и подтормаживается, KeepAlive — нет -->
+    <key>KeepAlive</key>
+    <true/>
+    <key>RunAtLoad</key>
+    <true/>
+
+    <key>StandardOutPath</key>
+    <string>/Users/davnozdu/Library/Logs/xreal-refresh.launchd.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/davnozdu/Library/Logs/xreal-refresh.launchd.log</string>
+
+    <key>ProcessType</key>
+    <string>Interactive</string>
+</dict>
+</plist>
