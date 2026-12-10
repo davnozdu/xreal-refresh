@@ -1,5 +1,7 @@
 # xreal-refresh — 120 Гц на очках XREAL, подключённых к маку
 
+[![Sponsor](https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-EA4AAA?logo=github&logoColor=white)](https://github.com/sponsors/davnozdu)
+
 Две независимые части, решающие одну задачу: очки работают на 120 Гц, а не падают
 на 60, и частота переключается из меню лаунчера.
 
@@ -66,3 +68,13 @@ launchctl load -w ~/Library/LaunchAgents/com.davnozdu.xreal-refresh.plist
 `device/pilot-restart.sh` обязателен: `kill pilot` оставляет зомби, `kill runsv`
 оставляет старый pilot сиротой со старым конфигом, а «pilot, потом runsv» плодит
 второй экземпляр. Рабочий порядок — в скрипте, подробности в `docs/pilot-timers-min.md`.
+
+## Поддержать проект
+
+Проект делается один, в свободное время и бесплатно. Если он сэкономил вам время —
+можно отблагодарить:
+
+- **GitHub Sponsors**: https://github.com/sponsors/davnozdu — разово или ежемесячно
+- **PayPal**: https://paypal.me/davnozdu
+
+[![Sponsor](https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-EA4AAA?logo=github&logoColor=white)](https://github.com/sponsors/davnozdu)
