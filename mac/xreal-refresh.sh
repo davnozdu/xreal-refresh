@@ -37,6 +37,15 @@ DP=$(command -v displayplacer 2>/dev/null)
 
 mkdir -p "$(dirname "$CONF")" "$(dirname "$LOG")" 2>/dev/null
 
+save_rate() {
+    local tmp
+    tmp=$(mktemp "$CONF.XXXXXX") || return 1
+    {
+        if [ -r "$CONF" ]; then grep -v '^[[:space:]]*RATE[[:space:]]*=' "$CONF"; fi
+        printf 'RATE=%s\n' "$1"
+    } > "$tmp" && mv "$tmp" "$CONF" || { rm -f "$tmp"; return 1; }
+}
+
 log() {
     if [ -f "$LOG" ] && [ "$(stat -f%z "$LOG" 2>/dev/null || echo 0)" -gt 262144 ]; then
         tail -c 131072 "$LOG" > "$LOG.tmp" 2>/dev/null && mv "$LOG.tmp" "$LOG"
@@ -57,15 +66,14 @@ read_remote() {
     [ -z "$v" ] && return 0
     # выбор с очков становится локальным конфигом: он переживёт переподключение
     if [ "$(sed -n 's/^RATE=\([0-9][0-9]*\).*/\1/p' "$CONF" 2>/dev/null | tail -1)" != "$v" ]; then
-        printf 'RATE=%s\n' "$v" > "$CONF"
+        save_rate "$v"
         log "очки просят $v Гц — принял"
     fi
     return 0
 }
 
 check_once() {
-    local desired v list ext_id cur_hz avail m pick cmd new
-    local cur_type cur_id cur_hertz line
+    local desired v list ext_id cur_hz avail pick screen target cand a
 
     desired=$DESIRED_DEFAULT
     if [ -r "$CONF" ]; then
@@ -76,33 +84,25 @@ check_once() {
     list=$("$DP" list 2>/dev/null)
     [ -z "$list" ] && return 0
 
-    cur_type=""; cur_id=""; cur_hertz=""
-    ext_id=""; cur_hz=""; avail=""
-    while IFS= read -r line; do
-        case "$line" in
-            "Persistent screen id:"*) cur_id=$(echo "$line" | sed 's/.*id: *//') ;;
-            "Type:"*)                 cur_type=$(echo "$line" | sed 's/.*: *//') ;;
-            "Hertz:"*)                cur_hertz=$(echo "$line" | sed 's/.*: *//') ;;
-        esac
-        case "$line" in
-            "  mode "*"res:$RES hz:"*)
-                m=$(echo "$line" | sed -nE "s/.*res:$RES hz:([0-9]+).*/\1/p")
-                [ -n "$m" ] && avail="$avail $m"
-                if [ -z "$ext_id" ] && [ -n "$cur_id" ]; then
-                    case "$cur_type" in
-                        *"built in"*) : ;;
-                        *) ext_id="$cur_id"; cur_hz="$cur_hertz" ;;
-                    esac
-                fi
-                ;;
-        esac
-    done <<EOF
-$list
-EOF
-
-    [ -z "$ext_id" ] && return 0          # очки не подключены
-
-    avail=$(echo "$avail" | tr ' ' '\n' | sort -rn -u | tr '\n' ' ')
+    screen=""
+    if [ -r "$CONF" ]; then
+        screen=$(sed -n 's/^SCREEN_ID=//p' "$CONF" | tail -1)
+    fi
+    # displayplacer lists the modes of every monitor, including the built-in one.
+    target=$(printf '%s\n' "$list" | awk -v screen="$screen" -v res="$RES" '
+        /^Persistent screen id:/ { id=$NF; type=""; hz=""; next }
+        /^Type:/ { type=tolower($0); next }
+        /^Hertz:/ { hz=$NF; next }
+        /^[[:space:]]+mode / && id && type && type !~ /built in/ {
+            if (screen ? id != screen : type !~ /(xreal|nreal)/) next
+            if ($3 != "res:" res || $4 !~ /^hz:[0-9]+$/) next
+            if (!chosen) { chosen=id; current=hz }
+            if (chosen == id) rates=rates " " substr($4,4)
+        }
+        END { if (chosen && current) print chosen, current, rates }
+    ')
+    [ -n "$target" ] || return 0
+    read -r ext_id cur_hz avail <<< "$target"
 
     pick=""
     for cand in "$desired" 120 90 60; do
@@ -114,18 +114,13 @@ EOF
     [ -z "$pick" ] && { log "нет подходящего режима, доступно:${avail:- нет}"; return 0; }
     [ "$cur_hz" = "$pick" ] && return 0
 
-    cmd=$(echo "$list" | grep '^displayplacer "' | tail -1 | sed 's/^displayplacer //')
-    new=$(printf '%s' "$cmd" | sed -E "s/id:$ext_id res:[^ ]+ hz:[0-9]+/id:$ext_id res:$RES hz:$pick/")
-    [ -z "$new" ] && { log "не собрал команду (id=$ext_id)"; return 0; }
-    [ "$new" = "$cmd" ] && { log "команда не изменилась (id=$ext_id hz=$cur_hz)"; return 0; }
-
     log "переключаю $ext_id: $cur_hz -> $pick Гц"
-    if eval "\"$DP\" $new" >>"$LOG" 2>&1; then
+    if "$DP" "id:$ext_id res:$RES hz:$pick" >>"$LOG" 2>&1; then
         log "ок: $pick Гц"
     else
         log "displayplacer вернул ошибку"
         if [ "$pick" != "60" ]; then
-            printf 'RATE=60\n' > "$CONF"
+            save_rate 60
             log "записал RATE=60 в конфиг — следующий проход поставит 60 Гц"
         fi
     fi

@@ -31,6 +31,12 @@ mkdir -p ~/.config && echo 'RATE=120' > ~/.config/xreal-refresh.conf
 launchctl load -w ~/Library/LaunchAgents/com.davnozdu.xreal-refresh.plist
 ```
 
+Демон автоматически выбирает экран с XREAL или NREAL в поле `Type` и читает
+только его режимы. Если macOS показывает общее название или подключены две
+пары очков, добавьте в `~/.config/xreal-refresh.conf` строку `SCREEN_ID=UUID`,
+подставив значение `Persistent screen id` из `displayplacer list` для очков.
+При отсутствии совпадения демон пропустит переключение.
+
 Проверка: `tail -f ~/Library/Logs/xreal-refresh.log`, затем вручную поставить 60 Гц
 (`displayplacer ... hz:60 ...`) — демон вернёт 120 в течение 15 с.
 
